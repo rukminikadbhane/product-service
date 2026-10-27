@@ -1,9 +1,11 @@
 package com.service.product_service.config;
 
+
 import java.math.BigDecimal;
 import java.util.List;
 
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 import com.service.product_service.entity.Product;
@@ -11,7 +13,7 @@ import com.service.product_service.repository.ProductRepository;
 
 @Configuration
 public class DataSeeder {
-	
+	@Bean
 	CommandLineRunner seedProducts(ProductRepository repo) {
 		return args->{
 			if(repo.count()>0) {
