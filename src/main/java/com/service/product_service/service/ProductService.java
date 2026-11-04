@@ -9,6 +9,7 @@ import com.service.product_service.dto.PageResponse;
 import com.service.product_service.dto.ProductRequest;
 import com.service.product_service.dto.ProductResponse;
 import com.service.product_service.entity.Product;
+import com.service.product_service.exception.InsufficientStockException;
 import com.service.product_service.exception.ResourceNotFoundException;
 import com.service.product_service.repository.ProductRepository;
 
@@ -60,8 +61,18 @@ public class ProductService {
      public void delete(Long id) {
     	 repo.delete(find(id));
      }
+     @Transactional
+     public ProductResponse reduceStock(Long id, int quantity) {
+    	 Product p=repo.findByIdForUpdate(id).orElseThrow(()->new ResourceNotFoundException("Product not found with id"+id));
+    	 if(p.getStockQuantity()<quantity) {
+    		 throw new InsufficientStockException("Not enough stock for product"+id+":available"+p.getStockQuantity()+",requested"+quantity);
+    	 }
+    	 p.setStockQuantity(p.getStockQuantity()-quantity);
+    	 return toResponse(repo.save(p));
+     }
      
-     private Product find(Long id) {
+     private Product find(
+    		 Long id) {
     	 return repo.findById(id).orElseThrow(()->new ResourceNotFoundException("Product not found with id " + id));
      }
      

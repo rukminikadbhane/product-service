@@ -18,6 +18,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.service.product_service.dto.PageResponse;
 import com.service.product_service.dto.ProductRequest;
 import com.service.product_service.dto.ProductResponse;
+import com.service.product_service.dto.StockRequest;
 import com.service.product_service.service.ProductService;
 
 import jakarta.validation.Valid;
@@ -30,6 +31,10 @@ import jakarta.validation.Valid;
 
  public ProductController(ProductService service) {
 	this.service = service;
+ }
+ @PostMapping("/{id}/reduce-stock")
+ public ProductResponse reduceStock(@PathVariable Long id, @Valid @RequestBody StockRequest req) {
+	 return service.reduceStock(id, req.quantity());
  }
  
  @GetMapping
@@ -60,6 +65,7 @@ import jakarta.validation.Valid;
 	 service.delete(id);
 	 return ResponseEntity.noContent().build();
  }
+ 
  
  
  
