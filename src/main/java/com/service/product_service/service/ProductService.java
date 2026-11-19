@@ -63,11 +63,21 @@ public class ProductService {
      }
      @Transactional
      public ProductResponse reduceStock(Long id, int quantity) {
-    	 Product p=repo.findByIdForUpdate(id).orElseThrow(()->new ResourceNotFoundException("Product not found with id"+id));
-    	 if(p.getStockQuantity()<quantity) {
-    		 throw new InsufficientStockException("Not enough stock for product"+id+":available"+p.getStockQuantity()+",requested"+quantity);
+    	 Product p = repo.findByIdForUpdate(id)
+    			 .orElseThrow(() -> new ResourceNotFoundException("Product not found with id " + id));
+    	 if (p.getStockQuantity() < quantity) {
+    		 throw new InsufficientStockException("Not enough stock for product " + id
+    				 + ": available " + p.getStockQuantity() + ", requested " + quantity);
     	 }
-    	 p.setStockQuantity(p.getStockQuantity()-quantity);
+    	 p.setStockQuantity(p.getStockQuantity() - quantity);
+    	 return toResponse(repo.save(p));
+     }
+
+     @Transactional
+     public ProductResponse restoreStock(Long id, int quantity) {
+    	 Product p = repo.findByIdForUpdate(id)
+    			 .orElseThrow(() -> new ResourceNotFoundException("Product not found with id " + id));
+    	 p.setStockQuantity(p.getStockQuantity() + quantity);
     	 return toResponse(repo.save(p));
      }
      

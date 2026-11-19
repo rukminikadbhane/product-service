@@ -36,6 +36,10 @@ import jakarta.validation.Valid;
  public ProductResponse reduceStock(@PathVariable Long id, @Valid @RequestBody StockRequest req) {
 	 return service.reduceStock(id, req.quantity());
  }
+ @PostMapping("/{id}/restore-stock")
+ public ProductResponse restoreStock(@PathVariable Long id, @Valid @RequestBody StockRequest req) {
+	 return service.restoreStock(id, req.quantity());
+ }
  
  @GetMapping
  public PageResponse<ProductResponse>list(
