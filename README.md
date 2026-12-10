@@ -34,8 +34,8 @@ Swagger UI (direct): http://localhost:8082/swagger-ui.html
 
 ## Run locally
 1. Install JDK 21, Maven and PostgreSQL. Create a database named `product_db`.
-2. Set the DB password in `src/main/resources/application.properties`
-   (or the `DB_PASSWORD` environment variable once configured).
+2.Set the database password as an environment variable (never in the code):
+   DB_PASSWORD=your_password
 3. Start the services in this order:
    1. discovery-server (port 8761)
    2. product-service (port 8082)
