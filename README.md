@@ -49,3 +49,14 @@ mvnw.cmd test
 
 ## Roadmap
 auth-service with JWT, order-service (Feign), Kafka events, Docker, CI.
+
+## Caching (Redis)
+Redis is required. Start it with Docker the first time:
+
+    docker run -d --name redis -p 6379:6379 redis:7
+
+Next time, just run `docker start redis`.
+
+GET /api/products/{id} is cached in Redis (cache name "products", 5 minute expiry).
+The entry is removed when the product is updated, deleted, or its stock changes.
+Stock reduction always reads the database row with a lock, never the cache.
